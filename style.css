@@ -1,0 +1,201 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: #0f172a;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+/* MAIN CONTAINER */
+
+.main{
+    width: 100vw;
+    height: 100vh;
+
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+/* HEADER */
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1%;
+    gap: 1rem;
+
+    background-color: #1e293b;
+
+    padding: 1rem;
+
+    border-radius: 1rem;
+
+    min-height: 80px;
+}
+
+/* HEADER BOXES */
+
+#start,
+.timer,
+.Target,
+.score{
+    flex: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    white-space: pre-wrap;
+
+    padding: 1rem;
+
+    border-radius: 0.8rem;
+
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* START BUTTON */
+
+#start{
+    background-color: #22c55e;
+
+    color: white;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.15s ease;
+}
+
+#start:hover{
+    background-color: #16a34a;
+
+    transform: scale(1.03);
+}
+
+/* INFO BOXES */
+
+.timer,
+.Target,
+.score{
+    background-color: #334155;
+}
+
+/* GAME SCREEN */
+
+.screen{
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns: repeat(10, 1fr);
+
+    grid-template-rows: repeat(5, 1fr);
+
+    gap: 12px;
+    width: 95%;
+    padding: 1rem;
+
+    background-color: #1e293b;
+
+    border-radius: 1rem;
+
+    overflow: hidden;
+}
+
+/* NUMBER BOXES */
+
+.numbers{
+    background-color: #38bdf8;
+
+    color: #0f172a;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    font-size: clamp(2.7rem, 2vw, 1.4rem);
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.1s ease;
+}
+
+.numbers:hover{
+    background-color: #0ea5e9;
+
+    transform: scale(1.05);
+}
+
+/* TABLET */
+
+@media(max-width: 900px){
+
+    .screen{
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(10, 1fr);
+    }
+
+    header{
+        flex-wrap: wrap;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 500px){
+
+    .screen{
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+    }
+
+    #start,
+    .timer,
+    .Target,
+    .score{
+        font-size: 0.9rem;
+
+        padding: 0.7rem;
+    }
+
+    .numbers{
+        font-size: 1rem;
+    }
+}
